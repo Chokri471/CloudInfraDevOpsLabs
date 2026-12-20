@@ -18,8 +18,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: python -m pip install -r app/requirements-dev.txt
-      - run: python -m pytest -q app/tests/test_app.py
+      - name: Run V3 tests
         working-directory: app
+        run: python -m pytest -q tests        
   deploy:
     needs: test
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
