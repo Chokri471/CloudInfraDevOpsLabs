@@ -17,10 +17,16 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - run: python -m pip install -r app/requirements-dev.txt
+      - run: python -m pip install -r app/requirements-dev.txt   
       - name: Run V3 tests
-        working-directory: app
-        run: python -m pytest -q tests        
+        working-directory: ./app
+        run: |
+          pwd
+          git log -1 --oneline
+          git ls-tree -r --name-only HEAD -- app/tests tests
+          ls -la
+          ls -la tests
+          python -m pytest -q tests    
   deploy:
     needs: test
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
